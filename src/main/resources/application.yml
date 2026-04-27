@@ -1,0 +1,34 @@
+quarkus:
+  application:
+    name: mediquarkus
+
+  http:
+    port: 8080
+
+  swagger-ui:
+    always-include: true
+
+  smallrye-openapi:
+    info-title: MediQuarkus API
+    info-version: 1.0.0
+    info-description: API REST - gestion de pacientes, medicos y citas
+
+    datasource:
+      db-kind: postgresql
+      username: mediquarkus
+      password: mediquarkus123
+      jdbc:
+        url: jdbc:postgresql://localhost:5432/mediquarkus_db
+      devservices:
+        enabled: false
+
+  hibernate-orm:
+    database:
+      generation: update
+    log:
+      sql: false
+
+  rest-client:
+    "OpenFdaApi-external":
+      url: https://api.fda.gov
+      scope: jakarta.inject.Singleton
